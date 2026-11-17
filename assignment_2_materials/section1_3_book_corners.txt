@@ -1,0 +1,8 @@
+Book-cover corners mapped into the first frame of book.mov
+Order: top-left, top-right, bottom-right, bottom-left
+Coordinates are (x, y) pixels in the 640x480 video frame.
+
+top-left: (119.53, 77.45)
+top-right: (402.20, 61.64)
+bottom-right: (417.52, 429.11)
+bottom-left: (124.85, 433.46)
