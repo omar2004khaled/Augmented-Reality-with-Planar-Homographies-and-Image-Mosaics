@@ -1,0 +1,9 @@
+Homography mapping cv_cover.jpg to first frame of book.mov
+H =
+[[ 7.73593011e-01  2.87371728e-03  1.19526225e+02]
+ [-5.08678857e-02  7.78871529e-01  7.74484357e+01]
+ [-9.04286275e-05 -7.40298195e-05  1.00000000e+00]]
+
+Correspondences used: 50
+Mean reprojection error: 0.268 pixels
+Median reprojection error: 0.245 pixels
