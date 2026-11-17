@@ -1,0 +1,25 @@
+Part 2 image mosaic summary
+============================
+Features: SIFT; BFMatcher L2; KNN k=2; ratio threshold 0.75.
+Homography: RANSAC with 4-pixel reprojection threshold.
+Warp: inverse mapping with bilinear interpolation.
+Composite: base view kept in overlaps; moving view fills uncovered areas.
+
+Campus pair: 1091 ratio matches, 1037 RANSAC inliers.
+Shanghai 21+22: 311 ratio matches, 285 RANSAC inliers.
+Shanghai pair mosaic+23: 437 ratio matches, 395 RANSAC inliers.
+
+Campus H (image2 -> image1):
+[[ 1.29595442e+00 -7.27977878e-02 -5.73025337e+02]
+ [ 1.68054383e-01  1.22039239e+00 -1.67624240e+02]
+ [ 2.76390754e-04  2.41018664e-05  1.00000000e+00]]
+
+Shanghai H (22 -> 21):
+[[ 1.05436416e+00  4.97461668e-02 -5.66906812e+01]
+ [ 1.72897105e-04  1.07106079e+00 -2.14795869e+02]
+ [ 1.30709474e-05  8.76692571e-05  1.00000000e+00]]
+
+Shanghai H (23 -> stitched pair):
+[[ 8.78660942e-01  2.82032571e-02  3.96139581e+02]
+ [-9.90258522e-02  9.54648915e-01  2.53311994e+02]
+ [-1.11324480e-04 -7.56719900e-06  1.00000000e+00]]
