@@ -15,14 +15,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-ROOT = Path(__file__).resolve().parent
-AR_VIDEO = ROOT / "ar_source.mov"
-CORNER_FILE = ROOT / "section1_3_book_corners.txt"
-BOOK_IMAGE = ROOT / "cv_cover.jpg"
-OUTPUT_VIDEO = ROOT / "ar_source_cropped.mp4"
-OUTPUT_PREVIEW = ROOT / "section1_4_crop_preview.png"
-OUTPUT_FRAME = ROOT / "section1_4_first_cropped_frame.png"
-OUTPUT_INFO = ROOT / "section1_4_crop_info.txt"
+ROOT = Path(__file__).resolve().parents[1]
+INPUTS = ROOT / "inputs"
+OUTPUT_DIR = ROOT / "outputs" / "part1" / "1.4_crop"
+AR_VIDEO = INPUTS / "ar_source.mov"
+CORNER_FILE = ROOT / "outputs" / "part1" / "1.3_book_corners" / "section1_3_book_corners.txt"
+OUTPUT_VIDEO = OUTPUT_DIR / "ar_source_cropped.mp4"
+OUTPUT_PREVIEW = OUTPUT_DIR / "section1_4_crop_preview.png"
+OUTPUT_FRAME = OUTPUT_DIR / "section1_4_first_cropped_frame.png"
+OUTPUT_INFO = OUTPUT_DIR / "section1_4_crop_info.txt"
 
 
 def load_corners(path: Path) -> np.ndarray:
@@ -46,6 +47,7 @@ def cover_aspect_ratio(corners: np.ndarray) -> float:
 
 
 def main() -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     corners = load_corners(CORNER_FILE)
     aspect = cover_aspect_ratio(corners)
 

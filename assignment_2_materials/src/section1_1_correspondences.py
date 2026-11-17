@@ -12,10 +12,12 @@ from pathlib import Path
 import cv2
 
 
-ROOT = Path(__file__).resolve().parent
-BOOK_IMAGE = ROOT / "cv_cover.jpg"
-BOOK_VIDEO = ROOT / "book.mov"
-OUTPUT_IMAGE = ROOT / "section1_1_matches.png"
+ROOT = Path(__file__).resolve().parents[1]
+INPUTS = ROOT / "inputs"
+OUTPUT_DIR = ROOT / "outputs" / "part1" / "1.1_correspondences"
+BOOK_IMAGE = INPUTS / "cv_cover.jpg"
+BOOK_VIDEO = INPUTS / "book.mov"
+OUTPUT_IMAGE = OUTPUT_DIR / "section1_1_matches.png"
 RATIO_THRESHOLD = 0.75
 NUM_MATCHES_TO_DRAW = 50
 
@@ -32,6 +34,7 @@ def first_video_frame(video_path: Path):
 
 
 def main() -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     book = cv2.imread(str(BOOK_IMAGE), cv2.IMREAD_COLOR)
     if book is None:
         raise OSError(f"Could not read book image: {BOOK_IMAGE}")

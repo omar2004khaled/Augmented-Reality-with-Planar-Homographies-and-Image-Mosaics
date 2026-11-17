@@ -14,12 +14,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-ROOT = Path(__file__).resolve().parent
-BOOK_IMAGE = ROOT / "cv_cover.jpg"
-BOOK_VIDEO = ROOT / "book.mov"
-HOMOGRAPHY_FILE = ROOT / "section1_2_homography.txt"
-OUTPUT_IMAGE = ROOT / "section1_3_book_corners.png"
-OUTPUT_POINTS = ROOT / "section1_3_book_corners.txt"
+ROOT = Path(__file__).resolve().parents[1]
+INPUTS = ROOT / "inputs"
+OUTPUT_DIR = ROOT / "outputs" / "part1" / "1.3_book_corners"
+BOOK_IMAGE = INPUTS / "cv_cover.jpg"
+BOOK_VIDEO = INPUTS / "book.mov"
+HOMOGRAPHY_FILE = ROOT / "outputs" / "part1" / "1.2_homography" / "section1_2_homography.txt"
+OUTPUT_IMAGE = OUTPUT_DIR / "section1_3_book_corners.png"
+OUTPUT_POINTS = OUTPUT_DIR / "section1_3_book_corners.txt"
 
 
 def load_homography(path: Path) -> np.ndarray:
@@ -53,6 +55,7 @@ def map_points(H: np.ndarray, points: np.ndarray) -> np.ndarray:
 
 
 def main() -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     book = cv2.imread(str(BOOK_IMAGE), cv2.IMREAD_COLOR)
     if book is None:
         raise OSError(f"Could not read book image: {BOOK_IMAGE}")

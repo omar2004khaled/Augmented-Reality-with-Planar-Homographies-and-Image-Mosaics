@@ -15,11 +15,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-ROOT = Path(__file__).resolve().parent
-BOOK_IMAGE = ROOT / "cv_cover.jpg"
-BOOK_VIDEO = ROOT / "book.mov"
-OUTPUT_IMAGE = ROOT / "section1_2_homography_verification.png"
-OUTPUT_MATRIX = ROOT / "section1_2_homography.txt"
+ROOT = Path(__file__).resolve().parents[1]
+INPUTS = ROOT / "inputs"
+OUTPUT_DIR = ROOT / "outputs" / "part1" / "1.2_homography"
+BOOK_IMAGE = INPUTS / "cv_cover.jpg"
+BOOK_VIDEO = INPUTS / "book.mov"
+OUTPUT_IMAGE = OUTPUT_DIR / "section1_2_homography_verification.png"
+OUTPUT_MATRIX = OUTPUT_DIR / "section1_2_homography.txt"
 RATIO_THRESHOLD = 0.75
 NUM_MATCHES = 50
 
@@ -80,6 +82,7 @@ def project_points(H: np.ndarray, points: np.ndarray) -> np.ndarray:
 
 
 def main() -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     book = cv2.imread(str(BOOK_IMAGE), cv2.IMREAD_COLOR)
     if book is None:
         raise OSError(f"Could not read book image: {BOOK_IMAGE}")
