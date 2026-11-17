@@ -1,0 +1,8 @@
+Section 1.4 center-crop settings
+Estimated cover aspect ratio: 0.795500
+Source video size: 640x360
+Crop rectangle: x=[177, 463), y=[0, 360)
+Cropped frame size: 286x360
+Frame rate: 25.000000 fps
+Frames written: 511
+Duration: 20.440 seconds
