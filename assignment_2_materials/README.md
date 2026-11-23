@@ -47,9 +47,9 @@ Required Python packages: OpenCV with SIFT support, NumPy, Matplotlib, Pillow, a
 
 Run `python src/section2_image_mosaics.py` after the dependencies above are installed. The script applies SIFT + BFMatcher KNN ratio filtering, RANSAC homographies, and a custom inverse warp with bilinear interpolation.
 
-- `outputs/part2/2.1_correspondences/` contains the campus image match visualization.
+- `outputs/part2/2.1_correspondences/` contains the provided boat pair match visualization and the campus example matches.
 - `outputs/part2/2.2_warping/` contains warped source views.
-- `outputs/part2/2.3_mosaics/` contains the required campus panorama and preview.
+- `outputs/part2/2.3_mosaics/` contains the required boat panorama and preview, plus the campus example panorama.
 - `outputs/part2/bonus_three_image/` contains the Shanghai pair, three-image panorama, match visualizations, and homographies.
 - `outputs/part2/part2_run_summary.txt` records the match counts, inliers, and estimated matrices.
 

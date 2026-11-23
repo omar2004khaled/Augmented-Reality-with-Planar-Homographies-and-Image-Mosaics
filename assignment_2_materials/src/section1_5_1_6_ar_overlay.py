@@ -1,14 +1,3 @@
-"""Sections 1.5 and 1.6: overlay a cropped movie frame on the moving book.
-
-Run from this directory with:
-    python section1_5_1_6_ar_overlay.py
-
-For each output time, this script matches SIFT features from cv_cover.jpg to
-the corresponding book.mov frame, estimates a RANSAC homography, and warps the
-matching ar_source_cropped.mp4 frame onto the tracked cover quadrilateral.
-The first output frame is also saved separately for Section 1.5.
-"""
-
 from pathlib import Path
 
 import cv2

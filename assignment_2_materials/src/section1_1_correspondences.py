@@ -1,16 +1,6 @@
-"""Section 1.1: detect and visualize book-to-video correspondences.
-
-Run from this directory with:
-    python section1_1_correspondences.py
-
-The script uses SIFT descriptors and a brute-force 2-NN matcher, applies
-Lowe's ratio test, then draws the 50 strongest surviving matches.
-"""
-
 from pathlib import Path
 
 import cv2
-
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = ROOT / "inputs"
