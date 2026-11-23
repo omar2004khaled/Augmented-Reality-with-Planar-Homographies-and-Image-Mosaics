@@ -1,13 +1,3 @@
-"""Section 1.2: estimate and verify a planar homography.
-
-Run from this directory with:
-    python section1_2_homography.py
-
-The homography is estimated from the 50 strongest SIFT correspondences that
-pass the ratio test. It solves the assignment's 2n-by-8 linear least-squares
-system with H[2, 2] fixed to 1.
-"""
-
 from pathlib import Path
 
 import cv2
@@ -38,11 +28,7 @@ def first_video_frame(video_path: Path) -> np.ndarray:
 
 
 def estimate_homography(src_points: np.ndarray, dst_points: np.ndarray) -> np.ndarray:
-    """Estimate H such that dst ~ H @ src using linear least squares.
 
-    Points are Nx2 arrays in pixel coordinates. At least four pairs are
-    required, and the returned matrix is normalized so H[2, 2] == 1.
-    """
     src = np.asarray(src_points, dtype=np.float64)
     dst = np.asarray(dst_points, dtype=np.float64)
     if src.shape != dst.shape or src.ndim != 2 or src.shape[1] != 2:

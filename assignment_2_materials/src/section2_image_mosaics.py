@@ -1,12 +1,3 @@
-"""Part 2: SIFT homographies, inverse bilinear warp, and image mosaics.
-
-Run from the assignment folder:
-    python src/section2_image_mosaics.py
-
-Creates the required panorama from the campus pair and stitches the three
-Shanghai images as the bonus example. Outputs are written under outputs/part2.
-"""
-
 from pathlib import Path
 
 import cv2
@@ -176,7 +167,20 @@ def main():
     for directory in (MATCHES, WARPS, MOSAICS, BONUS):
         directory.mkdir(parents=True, exist_ok=True)
 
-    # Required two-image panorama: map pano_image2 into pano_image1 coordinates.
+    # map boat_2 into boat_1 coordinates.
+    boat1 = read_image("boat_1.jpg")
+    boat2 = read_image("boat_2.jpg")
+    boat, _, H_boat, n_boat, i_boat = process_pair(
+        boat1, boat2, "boat_2 -> boat_1",
+        MATCHES / "boat_pair_matches.png",
+        WARPS / "boat_2_warped_to_1.png",
+        MOSAICS / "boat_panorama.png",
+        MOSAICS / "boat_2_to_1_homography.txt",
+    )
+    save_preview([("Boat 1", boat1), ("Boat 2", boat2), ("Panorama", boat)],
+                 MOSAICS / "boat_panorama_preview.png", "Provided boat image panorama")
+
+    #  map pano_image2 into pano_image1 coordinates.
     campus1 = read_image("pano_image1.jpg")
     campus2 = read_image("pano_image2.jpg")
     campus, _, H_campus, n_campus, i_campus = process_pair(
@@ -222,19 +226,22 @@ def main():
         "Homography: RANSAC with 4-pixel reprojection threshold.\n"
         "Warp: inverse mapping with bilinear interpolation.\n"
         "Composite: base view kept in overlaps; moving view fills uncovered areas.\n\n"
-        f"Campus pair: {n_campus} ratio matches, {i_campus} RANSAC inliers.\n"
+        f"Boat pair: {n_boat} ratio matches, {i_boat} RANSAC inliers.\n"
+        f"Campus example: {n_campus} ratio matches, {i_campus} RANSAC inliers.\n"
         f"Shanghai 21+22: {n_22} ratio matches, {i_22} RANSAC inliers.\n"
         f"Shanghai pair mosaic+23: {len(matches23)} ratio matches, {int(inliers23.sum())} RANSAC inliers.\n\n"
+        f"Boat H (boat_2 -> boat_1):\n{np.array2string(H_boat, precision=8)}\n\n"
         f"Campus H (image2 -> image1):\n{np.array2string(H_campus, precision=8)}\n\n"
         f"Shanghai H (22 -> 21):\n{np.array2string(H_22, precision=8)}\n\n"
         f"Shanghai H (23 -> stitched pair):\n{np.array2string(H_23, precision=8)}\n"
     )
     (OUTPUT / "part2_run_summary.txt").write_text(summary, encoding="utf-8")
     print("Part 2 mosaics created.")
-    print(f"Campus: {n_campus} matches, {i_campus} inliers")
+    print(f"Boat pair: {n_boat} matches, {i_boat} inliers")
+    print(f"Campus example: {n_campus} matches, {i_campus} inliers")
     print(f"Shanghai 21+22: {n_22} matches, {i_22} inliers")
     print(f"Shanghai pair+23: {len(matches23)} matches, {int(inliers23.sum())} inliers")
-    print(f"Campus panorama: {MOSAICS / 'campus_panorama.png'}")
+    print(f"Boat panorama: {MOSAICS / 'boat_panorama.png'}")
     print(f"Bonus panorama: {BONUS / 'shanghai_three_image_panorama.png'}")
 
 

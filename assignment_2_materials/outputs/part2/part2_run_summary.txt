@@ -5,9 +5,15 @@ Homography: RANSAC with 4-pixel reprojection threshold.
 Warp: inverse mapping with bilinear interpolation.
 Composite: base view kept in overlaps; moving view fills uncovered areas.
 
-Campus pair: 1091 ratio matches, 1037 RANSAC inliers.
+Boat pair: 552 ratio matches, 520 RANSAC inliers.
+Campus example: 1091 ratio matches, 1037 RANSAC inliers.
 Shanghai 21+22: 311 ratio matches, 285 RANSAC inliers.
 Shanghai pair mosaic+23: 437 ratio matches, 395 RANSAC inliers.
+
+Boat H (boat_2 -> boat_1):
+[[ 8.09291912e-01  3.52690519e-03  3.13158338e+02]
+ [-6.26173025e-02  9.40105272e-01  1.53885000e+01]
+ [-1.98118233e-04  1.34523302e-05  1.00000000e+00]]
 
 Campus H (image2 -> image1):
 [[ 1.29595442e+00 -7.27977878e-02 -5.73025337e+02]
