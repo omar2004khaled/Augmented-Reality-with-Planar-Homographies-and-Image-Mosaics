@@ -1,14 +1,4 @@
-"""Part 2: SIFT homographies, inverse bilinear warp, and image mosaics.
-
-Run from the assignment folder:
-    python src/section2_image_mosaics.py
-
-Creates the required panorama from the campus pair and stitches the three
-Shanghai images as the bonus example. Outputs are written under outputs/part2.
-"""
-
 from pathlib import Path
-
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
@@ -35,7 +25,10 @@ def read_image(name: str) -> np.ndarray:
 
 
 def sift_features(image):
+    """Detect SIFT keypoints and 128-element descriptors in an image."""
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if image.ndim == 3 else image
+    """keypoints: a list of 1500 objects. keypoints[0].pt = (213.4, 87.9) is the (x, y) location"""
+    """descriptors: array of shape (1500, 128), one row per keypoint"""
     return cv2.SIFT_create().detectAndCompute(gray, None)
 
 
@@ -45,6 +38,7 @@ def match_homography(source, destination):
     kp_d, desc_d = sift_features(destination)
     if desc_s is None or desc_d is None:
         raise ValueError("No SIFT descriptors found in one of the images.")
+    """"for every source descriptor, compare against all destination descriptors using Euclidean (L2) distance and keep the 2 nearest """
     pairs = cv2.BFMatcher(cv2.NORM_L2).knnMatch(desc_s, desc_d, k=2)
     good = [m for pair in pairs if len(pair) == 2
             for m, n in [pair] if m.distance < RATIO * n.distance]
@@ -65,7 +59,7 @@ def match_homography(source, destination):
 
 def save_matches(source, destination, kp_s, kp_d, matches, inliers, path):
     kept = [m for m, flag in zip(matches, inliers) if flag]
-    kept = sorted(kept, key=lambda m: m.distance)[:60]
+    kept = sorted(kept, key=lambda m: m.distance)[:60]  # only RANSAC inliers 60 best (smallest distance)
     vis = cv2.drawMatches(
         source, kp_s, destination, kp_d, kept, None,
         matchColor=(40, 220, 40),
@@ -88,7 +82,7 @@ def inverse_bilinear_warp(image, source_to_output, output_shape):
     inverse = np.linalg.inv(source_to_output)
     xx, yy = np.meshgrid(np.arange(out_w, dtype=np.float64),
                          np.arange(out_h, dtype=np.float64))
-    den = inverse[2, 0] * xx + inverse[2, 1] * yy + inverse[2, 2]
+    den = inverse[2, 0] * xx + inverse[2, 1] * yy + inverse[2, 2] # third homogeneous coordinate w'
     safe = np.abs(den) > 1e-12
     sx = np.zeros_like(xx)
     sy = np.zeros_like(yy)
@@ -98,9 +92,9 @@ def inverse_bilinear_warp(image, source_to_output, output_shape):
                 + inverse[1, 2]) / den[safe]
     valid = (safe & (sx >= 0) & (sy >= 0) & (sx <= src_w - 1) & (sy <= src_h - 1))
 
-    x0 = np.floor(np.clip(sx, 0, src_w - 1)).astype(np.int32)
+    x0 = np.floor(np.clip(sx, 0, src_w - 1)).astype(np.int32) # floor to get the top-left pixel index
     y0 = np.floor(np.clip(sy, 0, src_h - 1)).astype(np.int32)
-    x1, y1 = np.minimum(x0 + 1, src_w - 1), np.minimum(y0 + 1, src_h - 1)
+    x1, y1 = np.minimum(x0 + 1, src_w - 1), np.minimum(y0 + 1, src_h - 1) # ceil to get the bottom-right pixel index
     dx, dy = (sx - x0).astype(np.float32), (sy - y0).astype(np.float32)
     src = image.astype(np.float32)
     if image.ndim == 3:
@@ -108,7 +102,7 @@ def inverse_bilinear_warp(image, source_to_output, output_shape):
     top = src[y0, x0] * (1 - dx) + src[y0, x1] * dx
     bottom = src[y1, x0] * (1 - dx) + src[y1, x1] * dx
     warped = top * (1 - dy) + bottom * dy
-    warped[~valid] = 0
+    warped[~valid] = 0 # blacks out everything outside the source.
     return warped, valid
 
 
@@ -129,18 +123,17 @@ def stitch(base, moving, H_moving_to_base, base_mask=None):
     out_w, out_h = max_x - min_x + 1, max_y - min_y + 1
     translation = np.array([[1, 0, -min_x], [0, 1, -min_y], [0, 0, 1]], dtype=float)
 
-    out_shape = (out_h, out_w) if base.ndim == 2 else (out_h, out_w, base.shape[2])
-    canvas = np.zeros(out_shape, dtype=np.float32)
+    out_shape = (out_h, out_w) if base.ndim == 2 else (out_h, out_w, base.shape[2]) # rows, cols, channels
+    canvas = np.zeros(out_shape, dtype=np.float32) # empty black canvas
     base_valid = np.zeros((out_h, out_w), dtype=bool)
-    ox, oy = -min_x, -min_y
-    canvas[oy:oy + bh, ox:ox + bw] = base.astype(np.float32)
+    ox, oy = -min_x, -min_y  # Paste the base at its shifted position
+    canvas[oy:oy + bh, ox:ox + bw] = base.astype(np.float32) # rows 5..84, cols 0..99
     base_valid[oy:oy + bh, ox:ox + bw] = base_mask
 
     warped, moving_valid = inverse_bilinear_warp(
         moving, translation @ H_moving_to_base, (out_h, out_w)
     )
-    # Preserve the base view in overlaps; copy the moving view where the base
-    # has no data. This is the simple overlay strategy requested in the brief.
+    # Copy moving pixels only where the base has no data, so the base wins in the overlap
     moving_only = moving_valid & ~base_valid
     canvas[moving_only] = warped[moving_only]
     valid = base_valid | moving_valid
